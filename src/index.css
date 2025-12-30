@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base{
+
+html {
+  scroll-behavior: smooth;
+}
+
+body{
+  @apply text-white relative font-sans overflow-x-hidden;
+}
+}
+
+/* Animation classes */
+.animate-fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s forwards;
+}
+
+.delay-100 {
+  animation-delay: 1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-pop-out {
+  animation: popOut 0.3s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popOut {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive utility classes */
+@layer utilities {
+  @media (max-width: 640px) {
+    .text-responsive-xl {
+      @apply text-lg;
+    }
+    .text-responsive-2xl {
+      @apply text-xl;
+    }
+  }
+  
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .text-responsive-xl {
+      @apply text-2xl;
+    }
+    .text-responsive-2xl {
+      @apply text-3xl;
+    }
+  }
+  
+  @media (min-width: 1025px) {
+    .text-responsive-xl {
+      @apply text-3xl;
+    }
+    .text-responsive-2xl {
+      @apply text-4xl;
+    }
+  }
+}
+
